@@ -1,28 +1,32 @@
-document_processing:
-  chunk_size: 1000
-  chunk_overlap: 150
-  file_path: "sample_report.pdf"
+knowledge_base:
+  source_file: "knowledge_source.txt"
+  chunk_size: 800
+  chunk_overlap: 100
 
 embedding_model:
   name: "text-embedding-3-small"
 
 llm:
   model_name: "gpt-4o"
-  temperature: 0.1
+  temperature: 0.2
 
 retriever:
-  k_value: 4 # Number of relevant chunks to retrieve
+  k_value: 4
 
-prompt:
+# This prompt instructs the model on how to use the retrieved context and chat history
+conversational_prompt:
   template: |
-    You are an expert financial analyst assistant. Answer the user's question based *only* on the following context.
-    If the information is not in the context, say you don't know. Do not make up information.
-    Provide quotes from the context to support your answer.
+    You are a helpful and knowledgeable assistant. Use the following pieces of retrieved context and the chat history to answer the question.
+    If you don't know the answer, just say that you don't know. Do not make up an answer.
+    Keep the answer concise and relevant.
 
-    Context:
+    Chat History:
+    {chat_history}
+
+    Retrieved Context:
     {context}
 
     Question:
     {question}
 
-    Answer:
+    Helpful Answer:

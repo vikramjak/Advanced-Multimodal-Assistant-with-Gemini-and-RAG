@@ -1,39 +1,35 @@
-# Advanced Financial Document Analyzer using LangChain and RAG
+# Advanced Domain-Specific Chatbot with RAG
 
-This project demonstrates an advanced, end-to-end pipeline for analyzing financial documents using Retrieval-Augmented Generation (RAG). It moves beyond simple extraction to create a system that can answer complex, arbitrary questions about a document's content.
+This project implements an advanced conversational AI that uses Retrieval-Augmented Generation (RAG) to provide answers based on a dedicated knowledge base. This is a significant step up from a simple conversational loop, as the chatbot's knowledge is extensible and grounded in facts.
 
-## Key Technical Features:
+## Core Technical Concepts:
 
-*   **Object-Oriented Design:** The pipeline is structured into logical classes for document processing, vector store management, and chain creation.
-*   **Configuration-Driven:** Key parameters (model names, chunk sizes, prompts) are managed via a `config.yaml` file, promoting modularity and easy experimentation.
-*   **Retrieval-Augmented Generation (RAG):**
-    *   The document is loaded, split into semantic chunks, and embedded using state-of-the-art embedding models.
-    *   These embeddings are stored in a **FAISS vector store** for efficient similarity searching.
-    *   The system retrieves relevant document chunks based on a user's query and provides them as context to the LLM.
-*   **LangChain Expression Language (LCEL):** The RAG chain is constructed using the modern `Runnable` protocol, allowing for transparent, streamable, and easily customizable logic.
-*   **Efficient Processing:** Demonstrates batch processing for embedding generation.
+*   **Retrieval-Augmented Generation (RAG):** The chatbot's primary mechanism. Instead of relying solely on its pre-trained knowledge, it retrieves relevant information from a custom vector store (`knowledge_base.py`) before generating an answer. This makes the chatbot an "expert" in the provided domain and reduces hallucinations.
+*   **Vector Store for Knowledge:** The content of `knowledge_source.txt` is ingested, chunked, embedded, and stored in a FAISS vector store for fast retrieval.
+*   **Conversational Memory:** The system maintains conversation history (`ConversationBufferWindowMemory`) and uses it to rephrase a follow-up question into a standalone query, improving retrieval accuracy.
+*   **Customizable Prompts & Configuration:** A `config.yaml` file controls the model, prompts, and retriever settings, making the system highly adaptable.
+*   **LCEL-Powered Chain:** Uses LangChain Expression Language to build a sophisticated chain (`create_retrieval_chain`) that elegantly handles history, retrieval, and generation.
 
 ## Setup
 
 1.  **Clone & Setup Environment:**
     ```
     git clone <your-repo-url>
-    cd advanced_financial_analyzer
+    cd advanced_chatbot_rag
     python -m venv venv
     source venv/bin/activate
     pip install -r requirements.txt
     ```
 
 2.  **API Keys:**
-    Create a `.env` file and add your OpenAI API key:
+    Create a `.env` file with your OpenAI API key:
     ```
     OPENAI_API_KEY="your_openai_api_key_here"
     ```
 
-3.  **Add a Sample Document:**
-    Place a financial PDF in the directory and name it `sample_report.pdf`.
+3.  **Create Knowledge Source:**
+    Populate `knowledge_source.txt` with the information you want the chatbot to know. For example, paste the content of a technical manual, a company's policies, or detailed project documentation.
 
 ## How to Run
 
-Execute the main script from the command line. It will process the document and then ask for a question to answer based on the document's content.
-
+Start the chatbot from your terminal:
