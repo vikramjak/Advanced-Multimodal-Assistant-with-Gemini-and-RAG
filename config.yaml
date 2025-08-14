@@ -1,32 +1,35 @@
-knowledge_base:
-  source_file: "knowledge_source.txt"
-  chunk_size: 800
-  chunk_overlap: 100
-
-embedding_model:
-  name: "text-embedding-3-small"
-
+# Configuration for the multimodal assistant
 llm:
-  model_name: "gpt-4o"
-  temperature: 0.2
+  vision_model: "gemini-1.0-pro-vision-latest"
+  text_model: "gemini-1.0-pro-latest"
+  temperature: 0.3
 
-retriever:
-  k_value: 4
+vector_store:
+  source_file: "product_descriptions.txt"
+  chunk_size: 500
+  chunk_overlap: 50
+  embedding_model: "models/embedding-001" # Google's embedding model
 
-# This prompt instructs the model on how to use the retrieved context and chat history
-conversational_prompt:
-  template: |
-    You are a helpful and knowledgeable assistant. Use the following pieces of retrieved context and the chat history to answer the question.
-    If you don't know the answer, just say that you don't know. Do not make up an answer.
-    Keep the answer concise and relevant.
+prompts:
+  # Prompt for the first step: Analyzing the image
+  image_analysis_prompt: |
+    Analyze the attached image in detail.
+    Identify the main object, its material, style, and potential use cases.
+    Return the output as a JSON object with the keys: "object_type", "style", "material", and "primary_color".
 
-    Chat History:
-    {chat_history}
+  # Prompt for the final step: Synthesizing all information
+  final_synthesis_prompt: |
+    You are an expert fashion and product advisor.
+    A user has asked a question about an item shown in an image.
+    Use the initial image analysis and the retrieved context from product descriptions to provide a comprehensive answer.
 
-    Retrieved Context:
-    {context}
+    **Initial Image Analysis:**
+    {image_analysis}
 
-    Question:
-    {question}
+    **Retrieved Product Information:**
+    {retrieved_context}
 
-    Helpful Answer:
+    **User's Question:**
+    {user_question}
+
+    **Your Comprehensive Answer:**

@@ -1,6 +1,8 @@
-langchain
-langchain_openai
-faiss-cpu
-tiktoken
+google-generativeai
 python-dotenv
 pyyaml
+Pillow
+langchain
+langchain_google_genai
+faiss-cpu
+tiktoken
